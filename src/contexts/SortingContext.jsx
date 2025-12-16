@@ -223,7 +223,38 @@ function SortingProvider({ children }) {
                 changeBar(i, { value: arr[i], state: "idle" });
             }
         }
-    };
+    }
+    const heapSort = async () => {
+  const arr = [...state.array];
+  const n = arr.length;
+
+  const heapify = async (n, i) => {
+    let largest = i;
+    let l = 2 * i + 1;
+    let r = 2 * i + 2;
+
+    if (l < n && arr[l].value > arr[largest].value) largest = l;
+    if (r < n && arr[r].value > arr[largest].value) largest = r;
+
+    if (largest !== i) {
+      [arr[i], arr[largest]] = [arr[largest], arr[i]];
+      await updateArray(arr);
+      await sleep(speed);
+      await heapify(n, largest);
+    }
+  };
+
+  for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
+    await heapify(n, i);
+  }
+
+  for (let i = n - 1; i > 0; i--) {
+    [arr[0], arr[i]] = [arr[i], arr[0]];
+    await updateArray(arr);
+    await sleep(speed);
+    await heapify(i, 0);
+  }
+};
 
     const algorithmMap = {
         "bubble_sort": bubbleSort,
@@ -231,7 +262,8 @@ function SortingProvider({ children }) {
         "selection_sort": selectionSort,
         "merge_sort": mergeSort,
         "quick_sort": quickSort,
-        "radix_sort": radixSort
+        "radix_sort": radixSort,
+        "heap_sort":  heapSort,
     }
 
     const startVisualizing = async () => {

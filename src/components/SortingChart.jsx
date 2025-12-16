@@ -60,9 +60,23 @@ function SortingChart() {
                     className={`bg-carbon text-white px-5 py-3 rounded-3xl ${
                         sortingState.algorithm === "radix_sort" ? "bg-turquoise-dark" : "hover:bg-carbon-light"
                     } transition-all`}
+
                 >
                     Radix Sort
-                </button>
+                       </button> 
+                    
+                    <button
+  onClick={() => changeAlgorithm("heap_sort")}
+  className={`bg-carbon text-white px-5 py-3 rounded-3xl ${
+    sortingState.algorithm === "heap_sort"
+      ? "bg-turquoise-dark"
+      : "hover:bg-carbon-light"
+  } transition-all`}
+>
+  Heap Sort
+</button>
+                    
+                
             </div>
 
             <div className="max-w-3xl w-full">
@@ -98,8 +112,8 @@ function SortingChart() {
 
                 <div className="w-full h-0.5 bg-carbon-light mb-4" />
                 <div>
-                    <h1 className="font-bold text-2xl md:text-4xl">{algorithmInfos[sortingState.algorithm].name}</h1>
-                    <p className="whitespace-pre-line mb-6">{algorithmInfos[sortingState.algorithm].description}</p>
+                    <h1 className="font-bold text-2xl md:text-4xl">{algorithmInfos[sortingState.algorithm]?.name}</h1>
+                    <p className="whitespace-pre-line mb-6">{algorithmInfos[sortingState.algorithm]?.description}</p>
                     <div className="w-full h-0.5 bg-carbon-light mb-6" />
                     
                     <div className="overflow-auto">
@@ -121,7 +135,7 @@ function SortingChart() {
                                     <th className="px-4 pb-2">Worst</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                           <tbody>
                                 {Object.keys(algorithmInfos).map((key, i) => (
                                     <tr key={i} className="hover:bg-carbon-light whitespace-nowrap">
                                         <td className={`px-4 py-1 ${i === 0 ? "pt-2" : ""} border-r border-carbon-light`}>{algorithmInfos[key].name}</td>
@@ -134,9 +148,12 @@ function SortingChart() {
                             </tbody>
                         </table>
                     </div>
+                            
+    
+                    </div>
                 </div>
             </div>
-        </div>
+    
     );
 }
 

@@ -12,7 +12,7 @@ const algorithmInfos = {
 		
 			The algorithm starts at the beginning of the array and moves through it, swapping adjacent elements that are out of order. This process is repeated until the end of the array is reached, at which point the algorithm starts again from the beginning. The algorithm continues to iterate through the array and swap adjacent elements until no more swaps are needed.
 
-			Although bubble sort has a time complexity of O(n^2), which makes it less efficient than other sorting algorithms, it can be useful for small arrays or as a simple illustration of how sorting algorithms work.
+			Although bubble sort has a time complexity of O(n^2), whisch makes it less efficient than other sorting algorithms, it can be useful for small arrays or as a simple illustration of how sorting algorithms work.
 		`
 	},
 	insertion_sort: {
@@ -79,6 +79,18 @@ const algorithmInfos = {
 			Quick sort is known for its efficiency and is often used in practice such as in the V8 JavaScript engine. However, it can have poor performance if the pivot element is poorly chosen or if the input data is already sorted or nearly sorted.
 		`
 	},
+	heap_sort: {
+  name: "Heap Sort",
+  time_complexity: {
+    best: ["O(n log n)", "green-800"],
+    average: ["O(n log n)", "green-800"],
+    worst: ["O(n log n)", "green-800"],
+  },
+  space_complexity: ["O(1)", "yellow-600"],
+  description:
+    "Heap Sort is a comparison-based sorting algorithm that uses a binary heap data structure. It repeatedly extracts the maximum element from the heap and rebuilds it.",
+},
+
 	radix_sort: {
 		name: "Radix Sort",
 		time_complexity: {
@@ -97,4 +109,5 @@ const algorithmInfos = {
 	},
 }
 
-export default algorithmInfos
+export default algorithmInfos 
+
